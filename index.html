@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticketmaster: Buy Verified Tickets for Concerts, Sports, Theater, Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <button class="utility-btn region-btn" id="regionBtn" aria-label="Select region">
+          <span class="flag-badge">US</span>
+          <span id="regionLabel">United States</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="region-dropdown hidden" id="regionDropdown">
+          <button class="region-option active" data-region="US" data-label="United States" data-city="All Locations"><span>US</span> United States</button>
+          <button class="region-option" data-region="CA" data-label="Canada" data-city="Toronto, ON"><span>CA</span> Canada</button>
+          <button class="region-option" data-region="UK" data-label="United Kingdom" data-city="London, UK"><span>UK</span> United Kingdom</button>
+          <button class="region-option" data-region="AU" data-label="Australia" data-city="All Locations"><span>AU</span> Australia</button>
+        </div>
+      </div>
+      <div class="utility-right">
+        <a href="#discover" class="utility-link" data-toast="Partner hotel bundles are available on select event pages.">Hotels</a>
+        <a href="#sell" class="utility-link" id="sellTicketsLink">Sell</a>
+        <a href="#gift" class="utility-link" data-toast="Ticketmaster Digital Gift Cards — Demo Storefront.">Gift Cards</a>
+        <a href="#guarantee" class="utility-link">Help</a>
+        <a href="#presales" class="utility-link utility-vip">VIP</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#" class="brand-logo" id="brandHome" aria-label="Ticketmaster Home">
+          <span class="brand-wordmark">ticketmaster</span><span class="brand-reg">®</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <button class="nav-item" data-nav-cat="Concerts">Concerts</button>
+          <button class="nav-item" data-nav-cat="Sports">Sports</button>
+          <button class="nav-item" data-nav-cat="Arts & Theater">Arts, Theater &amp; Comedy</button>
+          <button class="nav-item" data-nav-cat="Family">Family</button>
+          <button class="nav-item" id="citiesNavBtn">Cities</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button class="header-action-btn" id="openSavedBtn" aria-label="Saved events">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="action-label">Saved</span>
+          <span class="badge-count hidden" id="savedCount">0</span>
+        </button>
+
+        <button class="header-action-btn" id="openMyTicketsBtn" aria-label="My Tickets">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+          <span class="action-label">My Tickets</span>
+          <span class="badge-count hidden" id="ticketsCount">0</span>
+        </button>
+
+        <button class="signin-btn" id="signInBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="signInLabel">Sign In / Register</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav hidden" id="mobileNav">
+      <button class="mobile-nav-item" data-nav-cat="Concerts">Concerts</button>
+      <button class="mobile-nav-item" data-nav-cat="Sports">Sports</button>
+      <button class="mobile-nav-item" data-nav-cat="Arts & Theater">Arts, Theater &amp; Comedy</button>
+      <button class="mobile-nav-item" data-nav-cat="Family">Family</button>
+      <button class="mobile-nav-item" data-nav-cat="Comedy">Comedy</button>
+    </div>
+  </header>
+
+  <!-- Signature Ticketmaster Blue Search Bar Strip -->
+  <section class="search-band" aria-label="Search events">
+    <div class="container">
+      <div class="search-capsule" id="searchCapsule">
+        <!-- Location Picker -->
+        <div class="search-field location-field">
+          <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="field-content">
+            <label for="locationSelect" class="field-label">LOCATION</label>
+            <select id="locationSelect" class="field-select">
+              <option value="All Locations">All Locations</option>
+              <option value="New York, NY">New York, NY</option>
+              <option value="Los Angeles, CA">Los Angeles, CA</option>
+              <option value="Chicago, IL">Chicago, IL</option>
+              <option value="Austin, TX">Austin, TX</option>
+              <option value="Las Vegas, NV">Las Vegas, NV</option>
+              <option value="Miami, FL">Miami, FL</option>
+              <option value="London, UK">London, UK</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-divider"></div>
+
+        <!-- Date Filter -->
+        <div class="search-field date-field">
+          <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <div class="field-content">
+            <label for="dateSelect" class="field-label">DATES</label>
+            <select id="dateSelect" class="field-select">
+              <option value="all">All Dates</option>
+              <option value="weekend">This Weekend</option>
+              <option value="week">Next 7 Days</option>
+              <option value="month">Next 30 Days</option>
+              <option value="summer">Summer 2027</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-divider"></div>
+
+        <!-- Keyword Input with Autocomplete -->
+        <div class="search-field query-field">
+          <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="field-content">
+            <label for="searchInput" class="field-label">SEARCH</label>
+            <input
+              type="text"
+              id="searchInput"
+              class="field-input"
+              placeholder="Search by Artist, Event or Venue"
+              autocomplete="off"
+            />
+          </div>
+          <button class="clear-search-btn hidden" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+
+          <!-- Live Autocomplete Dropdown -->
+          <div class="autocomplete-dropdown hidden" id="autocompleteDropdown"></div>
+        </div>
+
+        <button class="search-submit-btn" id="searchSubmitBtn">Search</button>
+      </div>
+
+      <!-- Trending Quick Queries -->
+      <div class="trending-queries">
+        <span class="trending-label">Trending:</span>
+        <button class="trend-chip" data-query="Nova">Nova World Tour</button>
+        <button class="trend-chip" data-query="NBA">NBA Playoffs</button>
+        <button class="trend-chip" data-query="Broadway">Broadway Musicals</button>
+        <button class="trend-chip" data-query="Festival">Solaris Festival</button>
+        <button class="trend-chip" data-query="Comedy">Stand-Up Live</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Full-Bleed Featured Hero Spotlight Carousel -->
+    <section class="hero-section" aria-label="Featured events">
+      <div class="hero-carousel" id="heroCarousel">
+        <!-- Populated dynamically by app.js -->
+      </div>
+      <div class="hero-controls container">
+        <div class="hero-dots" id="heroDots"></div>
+        <div class="hero-arrows">
+          <button class="hero-arrow" id="heroPrev" aria-label="Previous slide">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="hero-arrow" id="heroNext" aria-label="Next slide">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Now Horizontal Carousel -->
+    <section class="section container" id="trending">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">DON'T MISS OUT</span>
+          <h2 class="section-title">Trending Events</h2>
+        </div>
+        <div class="carousel-nav">
+          <button class="circle-btn" id="trendPrev" aria-label="Scroll left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="circle-btn" id="trendNext" aria-label="Scroll right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="horizontal-track" id="trendingTrack">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- Browse by Category -->
+    <section class="section container" id="categories">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">EXPLORE LIVE</span>
+          <h2 class="section-title">Browse by Category</h2>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- Discover Events Near You (Filterable + Sortable Catalog) -->
+    <section class="section discover-section" id="discover">
+      <div class="container">
+        <div class="section-header discover-header">
+          <div>
+            <span class="section-eyebrow">LIVE CATALOG</span>
+            <h2 class="section-title" id="discoverTitle">Discover Events Near You</h2>
+          </div>
+          <div class="discover-controls">
+            <div class="sort-wrap">
+              <label for="sortSelect" class="sort-label">Sort by</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="recommended">Recommended</option>
+                <option value="date">Date: Soonest</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar">
+          <div class="category-tabs" id="categoryTabs">
+            <button class="cat-tab active" data-cat="All">All Events</button>
+            <button class="cat-tab" data-cat="Concerts">Concerts</button>
+            <button class="cat-tab" data-cat="Sports">Sports</button>
+            <button class="cat-tab" data-cat="Arts & Theater">Arts &amp; Theater</button>
+            <button class="cat-tab" data-cat="Comedy">Comedy</button>
+            <button class="cat-tab" data-cat="Family">Family</button>
+          </div>
+
+          <label class="verified-toggle">
+            <input type="checkbox" id="presaleOnlyToggle" />
+            <span>Presale &amp; Low Tickets Only</span>
+          </label>
+        </div>
+
+        <!-- Active Filter Pills -->
+        <div class="active-filters hidden" id="activeFiltersBar">
+          <span class="results-count" id="resultsCount"></span>
+          <div class="filter-pills" id="filterPills"></div>
+          <button class="clear-all-btn" id="clearAllFiltersBtn">Clear all filters</button>
+        </div>
+
+        <!-- Events Grid -->
+        <div class="events-grid" id="eventsGrid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <h3>No matching events found</h3>
+          <p>Try adjusting your search keywords, dates, or city filter to explore more live events.</p>
+          <button class="btn-primary" id="resetEmptyBtn">Show All Events</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presales & On-Sale Soon Band -->
+    <section class="presale-band" id="presales">
+      <div class="container">
+        <div class="section-header dark-header">
+          <div>
+            <span class="section-eyebrow light-eyebrow">EARLY ACCESS</span>
+            <h2 class="section-title light-title">Upcoming Presales &amp; Drops</h2>
+          </div>
+          <span class="live-clock-pill" id="presaleLiveBadge">
+            <span class="pulse-dot"></span> Verified Fan Presales Active
+          </span>
+        </div>
+        <div class="presale-grid" id="presaleGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Cities Strip -->
+    <section class="section container" id="cities">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">TOP DESTINATIONS</span>
+          <h2 class="section-title">Explore by City</h2>
+        </div>
+      </div>
+      <div class="cities-grid" id="citiesGrid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- Verified Guarantee & SafeTix Trust Section -->
+    <section class="guarantee-section" id="guarantee">
+      <div class="container">
+        <div class="guarantee-card">
+          <div class="guarantee-intro">
+            <span class="verified-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              TICKETMASTER VERIFIED
+            </span>
+            <h2>The Safest Way to Buy &amp; Sell Live Event Tickets</h2>
+            <p>Every ticket on our marketplace is backed by our 100% Verified Guarantee, powered by SafeTix™ encrypted mobile barcode technology.</p>
+          </div>
+          <div class="guarantee-features">
+            <div class="g-feature">
+              <div class="g-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h3>100% Verified Tickets</h3>
+              <p>Direct from artists, teams, and venues—plus authentic Verified Resale seats you can trust.</p>
+            </div>
+            <div class="g-feature">
+              <div class="g-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <h3>SafeTix™ Mobile Entry</h3>
+              <p>Dynamic refreshing barcodes protect against fraud and let you tap straight into the venue.</p>
+            </div>
+            <div class="g-feature">
+              <div class="g-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </div>
+              <h3>Easy Ticket Transfer</h3>
+              <p>Plans change? Transfer seats to friends in seconds or list them safely on the Fan Marketplace.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Ticketmaster Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="brand-logo footer-logo">
+            <span class="brand-wordmark">ticketmaster</span><span class="brand-reg">®</span>
+          </div>
+          <p class="footer-tagline">Your live entertainment destination for concerts, sports, theater, comedy, and unforgettable nights out.</p>
+          <div class="social-row">
+            <a href="#facebook" class="social-icon" aria-label="Facebook" data-toast="Social links are disabled in this local demo.">f</a>
+            <a href="#x" class="social-icon" aria-label="X" data-toast="Social links are disabled in this local demo.">X</a>
+            <a href="#instagram" class="social-icon" aria-label="Instagram" data-toast="Social links are disabled in this local demo.">IG</a>
+            <a href="#youtube" class="social-icon" aria-label="YouTube" data-toast="Social links are disabled in this local demo.">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Helpful Links</h4>
+          <a href="#guarantee">Help / FAQ</a>
+          <a href="#sell" id="footerSellLink">Sell Tickets</a>
+          <a href="#discover">My Account</a>
+          <a href="#guarantee">Contact Us</a>
+          <a href="#guarantee">Gift Cards</a>
+          <a href="#guarantee">Refunds &amp; Exchanges</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Our Network</h4>
+          <a href="#discover">Live Nation</a>
+          <a href="#discover">House of Blues</a>
+          <a href="#discover">Front Gate Tickets</a>
+          <a href="#discover">TicketWeb</a>
+          <a href="#discover">Universe</a>
+          <a href="#discover">NFL Ticket Exchange</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>About Us</h4>
+          <a href="#guarantee">Who We Are</a>
+          <a href="#guarantee">Ticketmaster Blog</a>
+          <a href="#guarantee">Ticketing 101</a>
+          <a href="#guarantee">Privacy Policy</a>
+          <a href="#guarantee">Work With Us</a>
+          <a href="#guarantee">Innovation</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Friends &amp; Partners</h4>
+          <a href="#discover">PayPal</a>
+          <a href="#discover">Allianz</a>
+          <a href="#discover">AWS Cloud</a>
+          <a href="#discover">VIP Nation</a>
+          <a href="#discover">Affiliates</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <a href="#terms" data-toast="Demo UI Replica — Terms of Use">Terms of Use</a>
+          <span>•</span>
+          <a href="#privacy" data-toast="Demo UI Replica — Privacy Policy">Privacy Policy</a>
+          <span>•</span>
+          <a href="#cookies" data-toast="Demo UI Replica — Cookie Policy">Cookie Policy</a>
+          <span>•</span>
+          <a href="#accessibility" data-toast="Demo UI Replica — Accessibility">Accessibility</a>
+        </div>
+        <p class="footer-copy">© 2026 TICKET — Interactive Ticketmaster (Tickets &amp; Seat Maps).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       EVENT DETAIL + INTERACTIVE SEAT MAP + CHECKOUT MODAL
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="eventModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+    <div class="event-modal">
+      <!-- Modal Top Header Bar -->
+      <div class="event-modal-header">
+        <div class="em-left">
+          <button class="em-back-btn hidden" id="emBackBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Back to Seats
+          </button>
+          <div class="em-event-meta">
+            <div class="em-title-row">
+              <h2 id="modalEventTitle">Event Title</h2>
+              <span class="em-badge" id="modalEventBadge">VERIFIED</span>
+            </div>
+            <p id="modalEventSub">Sat, May 16 • 7:30 PM • Madison Square Garden, New York, NY</p>
+          </div>
+        </div>
+        <div class="em-right">
+          <button class="em-icon-btn" id="emSaveBtn" aria-label="Save event">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="em-close-btn" id="closeEventModal" aria-label="Close modal">&times;</button>
+        </div>
+      </div>
+
+      <!-- STEP 1: INTERACTIVE SEAT MAP + LISTINGS -->
+      <div class="event-modal-body" id="seatSelectionView">
+        <!-- Left Pane: Interactive SVG Venue Map -->
+        <div class="seatmap-pane">
+          <div class="seatmap-toolbar">
+            <div class="seatmap-legend">
+              <span class="legend-item"><span class="dot dot-std"></span> Standard</span>
+              <span class="legend-item"><span class="dot dot-resale"></span> Verified Resale</span>
+              <span class="legend-item"><span class="dot dot-plat"></span> Official Platinum</span>
+              <span class="legend-item"><span class="dot dot-sold"></span> Unavailable</span>
+            </div>
+            <div class="zoom-controls">
+              <button class="zoom-btn" id="zoomOutBtn" title="Zoom out">−</button>
+              <button class="zoom-btn" id="zoomResetBtn" title="Reset view">Reset</button>
+              <button class="zoom-btn" id="zoomInBtn" title="Zoom in">+</button>
+            </div>
+          </div>
+
+          <div class="seatmap-canvas" id="seatmapCanvas">
+            <div class="seatmap-svg-wrap" id="seatmapSvgWrap">
+              <!-- Interactive SVG rendered dynamically -->
+            </div>
+            <div class="seatmap-tooltip hidden" id="seatmapTooltip"></div>
+          </div>
+
+          <div class="seatmap-footer-bar">
+            <span id="selectedSectionHint">Click any colored section on the map to filter seats, or browse all listings on the right.</span>
+            <button class="link-btn hidden" id="clearSectionBtn">Show All Sections</button>
+          </div>
+        </div>
+
+        <!-- Right Pane: Filters & Ticket Listings -->
+        <div class="listings-pane">
+          <div class="listings-controls">
+            <div class="qty-price-row">
+              <div class="ctrl-group">
+                <label for="ticketQtySelect">Tickets</label>
+                <select id="ticketQtySelect">
+                  <option value="1">1 Ticket</option>
+                  <option value="2" selected>2 Tickets</option>
+                  <option value="3">3 Tickets</option>
+                  <option value="4">4 Tickets</option>
+                  <option value="5">5 Tickets</option>
+                  <option value="6">6 Tickets</option>
+                </select>
+              </div>
+              <div class="ctrl-group price-slider-group">
+                <div class="slider-header">
+                  <label for="maxPriceSlider">Max Price</label>
+                  <span id="maxPriceValue">$600+</span>
+                </div>
+                <input type="range" id="maxPriceSlider" min="60" max="650" step="10" value="650" />
+              </div>
+            </div>
+
+            <div class="type-filter-row">
+              <div class="type-pills" id="seatTypePills">
+                <button class="type-pill active" data-type="all">All</button>
+                <button class="type-pill" data-type="standard">Standard</button>
+                <button class="type-pill" data-type="resale">Verified Resale</button>
+                <button class="type-pill" data-type="platinum">Platinum</button>
+              </div>
+              <label class="fees-toggle">
+                <input type="checkbox" id="includeFeesToggle" />
+                <span>Show prices with fees</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="listings-count-bar">
+            <span id="listingsCountText">12 listings available</span>
+            <select id="seatSortSelect" class="mini-select">
+              <option value="lowest">Lowest Price</option>
+              <option value="best">Best Seats</option>
+              <option value="highest">Highest Price</option>
+            </select>
+          </div>
+
+          <div class="listings-list" id="seatListingsList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: CHECKOUT REVIEW -->
+      <div class="checkout-view hidden" id="checkoutView">
+        <div class="checkout-grid">
+          <div class="checkout-left">
+            <div class="hold-timer-banner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Time remaining to complete your order: <strong id="checkoutTimer">08:00</strong></span>
+            </div>
+
+            <div class="checkout-card">
+              <h3>1. Delivery Method</h3>
+              <div class="delivery-option selected">
+                <div class="delivery-radio"></div>
+                <div>
+                  <strong>Mobile Entry — SafeTix™</strong>
+                  <p>Your phone is your ticket. Instant delivery to My Tickets with dynamic barcode.</p>
+                </div>
+                <span class="free-badge">FREE</span>
+              </div>
+            </div>
+
+            <div class="checkout-card">
+              <h3>2. Attendee &amp; Payment </h3>
+              <form id="checkoutForm" class="checkout-form">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="buyerName">Full Name</label>
+                    <input type="text" id="buyerName" value="Alex Rivera" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="buyerEmail">Email for Mobile Tickets</label>
+                    <input type="email" id="buyerEmail" value="alex.rivera@example.com" required />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cardNumber">Debit/Credit Card Number</label>
+                  <input type="text" id="cardNumber" value="4242 •••• •••• 4242" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="cardExp">Expiration</label>
+                    <input type="text" id="cardExp" value="09 / 29" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="cardCvv">Security Code</label>
+                    <input type="text" id="cardCvv" value="842" required />
+                  </div>
+                </div>
+                <label class="terms-check">
+                  <input type="checkbox" id="agreeTerms" checked required />
+                  <span>I agree to the Ticketmaster Purchase Policy and understand this Site.</span>
+                </label>
+                <button type="submit" class="place-order-btn" id="placeOrderBtn">
+                  Place Order • <span id="checkoutBtnTotal">$0.00</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="checkout-right">
+            <div class="order-summary-card" id="orderSummaryCard">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: ORDER CONFIRMED + SAFETIX DIGITAL PASS -->
+      <div class="confirmation-view hidden" id="confirmationView">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DRAWERS & UTILITY MODALS (MY TICKETS, SAVED, SIGN IN, SELL)
+       ========================================================= -->
+  <div class="drawer-backdrop hidden" id="sideDrawerBackdrop">
+    <aside class="side-drawer" id="sideDrawer" role="dialog" aria-modal="true">
+      <div class="drawer-header">
+        <h3 id="drawerTitle">My Tickets</h3>
+        <button class="drawer-close" id="closeDrawerBtn" aria-label="Close drawer">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Sign In Modal -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop" role="dialog" aria-modal="true">
+    <div class="auth-modal">
+      <button class="auth-close" id="closeAuthModal">&times;</button>
+      <div class="auth-banner">
+        <div class="brand-logo"><span class="brand-wordmark">ticketmaster</span><span class="brand-reg">®</span></div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your SafeTix™ mobile passes, saved events, and presale alerts.</p>
+      </div>
+      <form class="auth-form" id="authForm">
+        <div class="form-field">
+          <label for="authName">Your Name</label>
+          <input type="text" id="authName" placeholder="e.g. Jordan Taylor" required />
+        </div>
+        <div class="form-field">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="name@email.com" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">Continue</button>
+        <p class="auth-note">Authentication stored locally in your browser.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sell Tickets Demo Modal -->
+  <div class="modal-backdrop hidden" id="sellModalBackdrop" role="dialog" aria-modal="true">
+    <div class="auth-modal">
+      <button class="auth-close" id="closeSellModal">&times;</button>
+      <div class="auth-banner">
+        <div class="brand-logo"><span class="brand-wordmark">ticketmaster</span><span class="brand-reg">®</span></div>
+        <h2>Sell Your Tickets Safely</h2>
+        <p>List your verified tickets on the official fan-to-fan marketplace and get paid directly.</p>
+      </div>
+      <form class="auth-form" id="sellForm">
+        <div class="form-field">
+          <label for="sellEventSelect">Select Event</label>
+          <select id="sellEventSelect"></select>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="sellSection">Section</label>
+            <input type="text" id="sellSection" value="104" required />
+          </div>
+          <div class="form-field">
+            <label for="sellRow">Row</label>
+            <input type="text" id="sellRow" value="G" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="sellPrice">Price Per Ticket ($)</label>
+          <input type="number" id="sellPrice" min="25" max="2000" value="185" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">List Verified Resale Tickets</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
